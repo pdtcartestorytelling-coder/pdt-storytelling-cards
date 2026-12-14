@@ -27,6 +27,8 @@ jobs:
         run: npm install --no-save --no-package-lock --ignore-scripts puppeteer-core@24
       - name: Mail form security and marketing suspension (IT EN ES)
         run: timeout 90s node scripts/form_security.cjs
+      - name: FAQ navigation on mobile and desktop
+        run: timeout 90s node scripts/faq_navigation.cjs
       - name: Verify AVIF image container and dimensions
         run: |
           file images/pdt-editions-hq.avif
