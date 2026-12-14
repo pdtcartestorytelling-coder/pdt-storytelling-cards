@@ -232,6 +232,13 @@ for name in ["index.html","pre-order.html","prodotto.html","contatti.html","home
     if 'href="faq.html"' not in (ROOT / name).read_text(encoding="utf-8"):
         ERRORS.append(f"{name}: missing FAQ discovery link")
 
+# FAQ must be reachable directly from every standard header.
+for page in pages:
+    source = page.read_text(encoding="utf-8")
+    nav = re.search(r'<ul class="nav-links"[^>]*>(.*?)</ul>', source, re.S)
+    if nav and nav.group(1).count('href="faq.html"') != 1:
+        ERRORS.append(f"{page.name}: FAQ link missing or duplicated in main navigation")
+
 print(f"Checked {len(pages)} HTML pages, {len(locations) if 'locations' in globals() else 0} sitemap URLs, all local assets and 2 edition purchase-enquiry panels.")
 if ERRORS:
     for item in ERRORS: print("FAIL:", item)
