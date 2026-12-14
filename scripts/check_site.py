@@ -222,6 +222,16 @@ css = (ROOT / "preorder.css").read_text(encoding="utf-8")
 if ".pdt-tier-visual.pdt-edition-image{height:auto;aspect-ratio:4/3;" not in css:
     ERRORS.append("preorder.css: dedicated image card style missing")
 
+# FAQ editorial and discovery regression checks.
+faq = (ROOT / "faq.html").read_text(encoding="utf-8")
+if faq.count('class="pdt-faq-item"') != 33 or faq.count('class="pdt-faq-group"') != 5:
+    ERRORS.append("faq.html: expected 33 questions in five categories")
+if "102 carte fotografiche" not in faq or "51 carte ciascuno" not in faq or "179 €" not in faq or "199 €" not in faq:
+    ERRORS.append("faq.html: current storefront count or price mismatch")
+for name in ["index.html","pre-order.html","prodotto.html","contatti.html","home-en.html","home-es.html","pre-order-en.html","pre-order-es.html"]:
+    if 'href="faq.html"' not in (ROOT / name).read_text(encoding="utf-8"):
+        ERRORS.append(f"{name}: missing FAQ discovery link")
+
 print(f"Checked {len(pages)} HTML pages, {len(locations) if 'locations' in globals() else 0} sitemap URLs, all local assets and 2 edition purchase-enquiry panels.")
 if ERRORS:
     for item in ERRORS: print("FAIL:", item)
